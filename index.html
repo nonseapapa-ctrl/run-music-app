@@ -1,109 +1,105 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RUN with MUSIC - 10km変化走プレイリストメーカー</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap');
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --red: #e74c3c; --red-dark: #c0392b;
-    --bg: #0a0a14; --card: #13131f; --card2: #1a1a2e;
-    --border: #2a2a45; --text: #ffffff; --muted: #888;
-  }
-  body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #e74c3c; --red-dark: #c0392b;
+  --bg: #0a0a14; --card: #13131f; --card2: #1a1a2e;
+  --border: #2a2a45; --text: #ffffff; --muted: #888;
+}
+body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+.header { background: linear-gradient(135deg, #13131f 0%, #1a0a0a 100%); padding: 24px 28px 20px; border-bottom: 3px solid var(--red); position: relative; overflow: hidden; }
+.header::before { content: '🏃'; position: absolute; right: 20px; top: 10px; font-size: 80px; opacity: 0.08; }
+.header-top { display: flex; align-items: center; gap: 14px; }
+.header-icon { width: 48px; height: 48px; background: var(--red); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; }
+.header p { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 1px; }
+.container { max-width: 780px; margin: 0 auto; padding: 28px 20px 60px; }
+.section-label { display: flex; align-items: center; gap: 10px; margin: 28px 0 12px; }
+.section-num { width: 26px; height: 26px; background: var(--red); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
+.section-label h2 { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+.section-sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
 
-  .header { background: linear-gradient(135deg, #13131f 0%, #1a0a0a 100%); padding: 24px 28px 20px; border-bottom: 3px solid var(--red); position: relative; overflow: hidden; }
-  .header::before { content: '🏃'; position: absolute; right: 20px; top: 10px; font-size: 80px; opacity: 0.08; }
-  .header-top { display: flex; align-items: center; gap: 14px; }
-  .header-icon { width: 48px; height: 48px; background: var(--red); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-  .header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 3px; }
-  .header p { font-size: 12px; color: var(--muted); margin-top: 2px; letter-spacing: 1px; }
+/* 年代 */
+.year-era { margin-bottom: 16px; }
+.year-era-title { font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 1px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.era-btn { font-size: 11px; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; transition: all 0.15s; }
+.era-btn:hover { border-color: var(--red); color: #fff; }
+.year-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; }
+.year-check { display: none; }
+.year-label { display: block; text-align: center; padding: 7px 2px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; user-select: none; }
+.year-label:hover { border-color: #e74c3c66; color: #ccc; }
+.year-check:checked + .year-label { border-color: var(--red); background: #e74c3c18; color: #fff; box-shadow: 0 0 10px #e74c3c22; }
+.year-info { margin-top: 12px; font-size: 12px; color: var(--muted); min-height: 18px; padding: 8px 12px; background: var(--bg); border-radius: 8px; }
+.year-info em { color: var(--red); font-style: normal; font-weight: 700; }
 
-  .container { max-width: 780px; margin: 0 auto; padding: 28px 20px 60px; }
+/* アーティスト */
+.artist-wrap { position: relative; }
+.artist-row { display: flex; gap: 8px; }
+.artist-input { flex: 1; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; color: #fff; padding: 12px 16px; font-size: 15px; font-family: 'Noto Sans JP', sans-serif; transition: border-color 0.2s; }
+.artist-input:focus { outline: none; border-color: var(--red); }
+.artist-input::placeholder { color: #555; }
+.artist-add { background: var(--red); border: none; border-radius: 10px; color: #fff; font-size: 22px; font-weight: 700; width: 46px; cursor: pointer; transition: background 0.15s; flex-shrink: 0; }
+.artist-add:hover { background: var(--red-dark); }
+.suggest-box { position: absolute; top: calc(100% + 4px); left: 0; right: 46px; background: var(--card2); border: 1px solid var(--border); border-radius: 10px; z-index: 100; max-height: 200px; overflow-y: auto; display: none; box-shadow: 0 8px 24px #00000088; }
+.suggest-box.show { display: block; }
+.suggest-item { padding: 10px 16px; font-size: 14px; cursor: pointer; transition: background 0.1s; border-bottom: 1px solid var(--border); }
+.suggest-item:last-child { border-bottom: none; }
+.suggest-item:hover { background: #e74c3c18; color: #fff; }
+.artist-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.artist-tag { display: flex; align-items: center; gap: 6px; background: #e74c3c22; border: 1.5px solid var(--red); border-radius: 20px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: #fff; }
+.tag-x { cursor: pointer; color: var(--red); font-size: 16px; font-weight: 900; line-height: 1; }
+.tag-x:hover { color: #fff; }
+.artist-hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
 
-  .section-label { display: flex; align-items: center; gap: 10px; margin: 28px 0 12px; }
-  .section-num { width: 26px; height: 26px; background: var(--red); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; flex-shrink: 0; }
-  .section-label h2 { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
-  .section-sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+/* Toggle */
+.toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
+.toggle-btn { flex: 1; min-width: 80px; padding: 12px 10px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--muted); font-size: 14px; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
+.toggle-btn:hover { border-color: #e74c3c66; color: #ccc; }
+.toggle-btn.active { border-color: var(--red); background: #e74c3c18; color: #fff; box-shadow: 0 0 12px #e74c3c33; }
 
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+/* Search */
+.btn-row { display: flex; gap: 12px; margin-top: 32px; }
+.search-btn { flex: 1; padding: 20px; background: linear-gradient(135deg, var(--red), var(--red-dark)); border: none; border-radius: 14px; color: #fff; font-size: 18px; font-weight: 900; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; letter-spacing: 2px; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 6px 24px #e74c3c44; }
+.search-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px #e74c3c66; }
+.search-btn:active { transform: translateY(0); }
+.clear-btn { padding: 20px 22px; background: none; border: 2px solid var(--border); border-radius: 14px; color: var(--muted); font-size: 15px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.clear-btn:hover { border-color: #aaa; color: #fff; }
 
-  /* 年代 */
-  .year-era { margin-bottom: 16px; }
-  .year-era-title { font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 1px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-  .era-btn { font-size: 11px; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; transition: all 0.15s; }
-  .era-btn:hover { border-color: var(--red); color: #fff; }
-  .year-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; }
-  .year-check { display: none; }
-  .year-label { display: block; text-align: center; padding: 7px 2px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s; user-select: none; }
-  .year-label:hover { border-color: #e74c3c66; color: #ccc; }
-  .year-check:checked + .year-label { border-color: var(--red); background: #e74c3c18; color: #fff; box-shadow: 0 0 10px #e74c3c22; }
-  .year-info { margin-top: 12px; font-size: 12px; color: var(--muted); min-height: 18px; padding: 8px 12px; background: var(--bg); border-radius: 8px; }
-  .year-info em { color: var(--red); font-style: normal; font-weight: 700; }
+/* Loading */
+.loading { display: none; text-align: center; padding: 50px 20px; }
+.loading.show { display: block; }
+.spinner { width: 48px; height: 48px; border: 4px solid var(--border); border-top: 4px solid var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: var(--muted); font-size: 14px; }
 
-  /* アーティスト */
-  .artist-wrap { position: relative; }
-  .artist-row { display: flex; gap: 8px; }
-  .artist-input { flex: 1; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; color: #fff; padding: 12px 16px; font-size: 15px; font-family: 'Noto Sans JP', sans-serif; transition: border-color 0.2s; }
-  .artist-input:focus { outline: none; border-color: var(--red); }
-  .artist-input::placeholder { color: #555; }
-  .artist-add { background: var(--red); border: none; border-radius: 10px; color: #fff; font-size: 22px; font-weight: 700; width: 46px; cursor: pointer; transition: background 0.15s; flex-shrink: 0; }
-  .artist-add:hover { background: var(--red-dark); }
-  .suggest-box { position: absolute; top: calc(100% + 4px); left: 0; right: 46px; background: var(--card2); border: 1px solid var(--border); border-radius: 10px; z-index: 100; max-height: 200px; overflow-y: auto; display: none; box-shadow: 0 8px 24px #00000088; }
-  .suggest-box.show { display: block; }
-  .suggest-item { padding: 10px 16px; font-size: 14px; cursor: pointer; transition: background 0.1s; border-bottom: 1px solid var(--border); }
-  .suggest-item:last-child { border-bottom: none; }
-  .suggest-item:hover { background: #e74c3c18; color: #fff; }
-  .artist-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .artist-tag { display: flex; align-items: center; gap: 6px; background: #e74c3c22; border: 1.5px solid var(--red); border-radius: 20px; padding: 5px 12px; font-size: 13px; font-weight: 700; color: #fff; }
-  .tag-x { cursor: pointer; color: var(--red); font-size: 16px; font-weight: 900; line-height: 1; }
-  .tag-x:hover { color: #fff; }
-  .artist-hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
-
-  /* Toggle */
-  .toggle-group { display: flex; gap: 10px; flex-wrap: wrap; }
-  .toggle-btn { flex: 1; min-width: 80px; padding: 12px 10px; border-radius: 10px; border: 2px solid var(--border); background: var(--bg); color: var(--muted); font-size: 14px; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center; }
-  .toggle-btn:hover { border-color: #e74c3c66; color: #ccc; }
-  .toggle-btn.active { border-color: var(--red); background: #e74c3c18; color: #fff; box-shadow: 0 0 12px #e74c3c33; }
-
-  /* Search */
-  .btn-row { display: flex; gap: 12px; margin-top: 32px; }
-  .search-btn { flex: 1; padding: 20px; background: linear-gradient(135deg, var(--red), var(--red-dark)); border: none; border-radius: 14px; color: #fff; font-size: 18px; font-weight: 900; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; letter-spacing: 2px; transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 6px 24px #e74c3c44; }
-  .search-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px #e74c3c66; }
-  .search-btn:active { transform: translateY(0); }
-  .clear-btn { padding: 20px 22px; background: none; border: 2px solid var(--border); border-radius: 14px; color: var(--muted); font-size: 15px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-  .clear-btn:hover { border-color: #aaa; color: #fff; }
-
-  /* Loading */
-  .loading { display: none; text-align: center; padding: 50px 20px; }
-  .loading.show { display: block; }
-  .spinner { width: 48px; height: 48px; border: 4px solid var(--border); border-top: 4px solid var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .loading p { color: var(--muted); font-size: 14px; }
-
-  /* Results */
-  .result-area { display: none; margin-top: 40px; }
-  .result-area.show { display: block; }
-  .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .result-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; }
-  .result-badge { background: var(--red); border-radius: 20px; padding: 4px 14px; font-size: 13px; font-weight: 700; }
-  .track-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; transition: all 0.2s; cursor: pointer; text-decoration: none; color: inherit; }
-  .track-card:hover { border-color: #e74c3c55; background: #1f1f30; transform: translateX(4px); }
-  .track-num { width: 32px; height: 32px; background: var(--red); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
-  .track-info { flex: 1; min-width: 0; }
-  .track-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
-  .track-artist { font-size: 13px; color: var(--muted); }
-  .track-meta { text-align: right; flex-shrink: 0; }
-  .track-duration { font-size: 15px; color: var(--red); font-weight: 700; }
-  .track-year { font-size: 11px; color: #555; margin-top: 2px; }
-  .total-bar { background: var(--card2); border: 1px solid #e74c3c44; border-radius: 12px; padding: 16px 20px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; }
-  .total-bar .label { color: var(--muted); font-size: 14px; }
-  .total-bar .value { color: var(--red); font-size: 22px; font-weight: 900; }
-  .yt-btn { width: 100%; padding: 16px; background: #FF0000; border: none; border-radius: 12px; color: #fff; font-size: 16px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s, transform 0.1s; letter-spacing: 1px; }
-  .yt-btn:hover { background: #cc0000; transform: translateY(-2px); }
-  .note { text-align: center; color: #555; font-size: 12px; margin-top: 10px; }
+/* Results */
+.result-area { display: none; margin-top: 40px; }
+.result-area.show { display: block; }
+.result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.result-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; }
+.result-badge { background: var(--red); border-radius: 20px; padding: 4px 14px; font-size: 13px; font-weight: 700; }
+.track-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; transition: all 0.2s; cursor: pointer; text-decoration: none; color: inherit; }
+.track-card:hover { border-color: #e74c3c55; background: #1f1f30; transform: translateX(4px); }
+.track-num { width: 32px; height: 32px; background: var(--red); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; flex-shrink: 0; }
+.track-info { flex: 1; min-width: 0; }
+.track-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+.track-artist { font-size: 13px; color: var(--muted); }
+.track-meta { text-align: right; flex-shrink: 0; }
+.track-duration { font-size: 15px; color: var(--red); font-weight: 700; }
+.track-year { font-size: 11px; color: #555; margin-top: 2px; }
+.total-bar { background: var(--card2); border: 1px solid #e74c3c44; border-radius: 12px; padding: 16px 20px; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+.total-bar .label { color: var(--muted); font-size: 14px; }
+.total-bar .value { color: var(--red); font-size: 22px; font-weight: 900; }
+.yt-btn { width: 100%; padding: 16px; background: #FF0000; border: none; border-radius: 12px; color: #fff; font-size: 16px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s, transform 0.1s; letter-spacing: 1px; }
+.yt-btn:hover { background: #cc0000; transform: translateY(-2px); }
+.note { text-align: center; color: #555; font-size: 12px; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -194,7 +190,7 @@
   </div>
 
   <div class="btn-row">
-    <button class="search-btn" onclick="doSearch()">🎵　この条件で10曲を選ぶ</button>
+    <button class="search-btn" onclick="doSearch()">🎵 この条件で10曲を選ぶ</button>
     <button class="clear-btn" onclick="clearAll()">🗑 選択クリア</button>
   </div>
 
@@ -203,20 +199,24 @@
   <div class="result-area" id="result-area">
     <div class="result-header">
       <h2>🎶 選ばれた10曲</h2>
-      <div class="result-badge">10 tracks</div>
+      <div class="result-badge" id="result-badge">0 tracks</div>
     </div>
     <div id="track-list"></div>
     <div class="total-bar">
       <span class="label">⏱ 合計走行時間の目安</span>
       <span class="value" id="total-time"></span>
     </div>
-    <button class="yt-btn" onclick="alert('本番版ではYouTube APIと接続して\n選ばれた10曲のプレイリストが自動作成されます！\n\n（デモ版のため実際には作成されません）')">
+    <button class="yt-btn" onclick="createPlaylist()">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-      YouTubeプレイリストを開く（デモ）
+      YouTubeプレイリストを作成する
     </button>
-    <p class="note">※ デモ版です。本番版ではYouTube APIと接続して実際のプレイリストが作成されます。</p>
+    <p class="note">※ Googleログイン後にプレイリストが自動作成されます</p>
   </div>
-</div>
+
+</div><!-- /container -->
+
+<!-- 認証エリア -->
+<div id="auth-area" style="position:fixed;top:10px;right:10px;z-index:9999;"></div>
 
 <script>
 // ===== 年代UI =====
@@ -334,76 +334,22 @@ function toggleOne(btn, gid) {
   document.getElementById(gid).querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
 }
+
 let dur = '4-7';
 function setDur(btn, d) { dur = d; toggleOne(btn, 'dur-group'); }
 
-// ===== 楽曲データ =====
-const songs = [
-  { title: 'ultra soul', artist: "B'z", duration: '4:51', year: 2001, genre: 'rock', vocal: 'male' },
-  { title: 'LOVE PHANTOM', artist: "B'z", duration: '6:10', year: 1995, genre: 'rock', vocal: 'male' },
-  { title: 'RUN', artist: "B'z", duration: '4:38', year: 1992, genre: 'rock', vocal: 'male' },
-  { title: 'BAD COMMUNICATION', artist: "B'z", duration: '5:47', year: 1991, genre: 'rock', vocal: 'male' },
-  { title: 'ZERO', artist: "B'z", duration: '4:55', year: 1992, genre: 'rock', vocal: 'male' },
-  { title: 'さまよえる蒼い弾丸', artist: "B'z", duration: '5:02', year: 1998, genre: 'rock', vocal: 'male' },
-  { title: 'ギリギリchop', artist: "B'z", duration: '4:48', year: 1999, genre: 'rock', vocal: 'male' },
-  { title: 'HOME', artist: "B'z", duration: '6:22', year: 1998, genre: 'ballad', vocal: 'male' },
-  { title: 'innocent world', artist: 'Mr.Children', duration: '5:28', year: 1994, genre: 'pop', vocal: 'male' },
-  { title: 'Tomorrow never knows', artist: 'Mr.Children', duration: '5:17', year: 1994, genre: 'pop', vocal: 'male' },
-  { title: 'Sign', artist: 'Mr.Children', duration: '6:11', year: 2004, genre: 'ballad', vocal: 'male' },
-  { title: '名もなき詩', artist: 'Mr.Children', duration: '5:44', year: 1996, genre: 'rock', vocal: 'male' },
-  { title: 'Everything', artist: 'Mr.Children', duration: '5:42', year: 2002, genre: 'pop', vocal: 'male' },
-  { title: '終わりなき旅', artist: 'Mr.Children', duration: '5:38', year: 1998, genre: 'rock', vocal: 'male' },
-  { title: 'HOWEVER', artist: 'GLAY', duration: '5:14', year: 1997, genre: 'rock', vocal: 'male' },
-  { title: 'SOUL LOVE', artist: 'GLAY', duration: '4:56', year: 1998, genre: 'rock', vocal: 'male' },
-  { title: '誘惑', artist: 'GLAY', duration: '4:43', year: 1998, genre: 'rock', vocal: 'male' },
-  { title: 'Automatic', artist: '宇多田ヒカル', duration: '4:44', year: 1998, genre: 'rnb', vocal: 'female' },
-  { title: 'First Love', artist: '宇多田ヒカル', duration: '5:49', year: 1999, genre: 'ballad', vocal: 'female' },
-  { title: 'Can You Keep A Secret?', artist: '宇多田ヒカル', duration: '4:58', year: 2001, genre: 'pop', vocal: 'female' },
-  { title: 'traveling', artist: '宇多田ヒカル', duration: '4:33', year: 2001, genre: 'rnb', vocal: 'female' },
-  { title: 'Flavor Of Life', artist: '宇多田ヒカル', duration: '4:46', year: 2007, genre: 'pop', vocal: 'female' },
-  { title: 'evolution', artist: '浜崎あゆみ', duration: '4:12', year: 2001, genre: 'dance', vocal: 'female' },
-  { title: 'Boys & Girls', artist: '浜崎あゆみ', duration: '4:38', year: 1999, genre: 'dance', vocal: 'female' },
-  { title: 'HANABI', artist: '浜崎あゆみ', duration: '5:01', year: 2007, genre: 'pop', vocal: 'female' },
-  { title: 'DEPARTURES', artist: 'globe', duration: '4:57', year: 1996, genre: 'dance', vocal: 'female' },
-  { title: 'Dang Dang 気になる', artist: 'globe', duration: '5:22', year: 1996, genre: 'dance', vocal: 'female' },
-  { title: 'feel like dance', artist: 'globe', duration: '5:08', year: 1996, genre: 'dance', vocal: 'female' },
-  { title: 'WHITE LOVE', artist: 'SPEED', duration: '4:28', year: 1997, genre: 'pop', vocal: 'female' },
-  { title: 'ALIVE', artist: 'SPEED', duration: '4:39', year: 1997, genre: 'dance', vocal: 'female' },
-  { title: '空も飛べるはず', artist: 'スピッツ', duration: '4:36', year: 1994, genre: 'pop', vocal: 'male' },
-  { title: 'チェリー', artist: 'スピッツ', duration: '4:12', year: 1996, genre: 'pop', vocal: 'male' },
-  { title: 'ロビンソン', artist: 'スピッツ', duration: '5:02', year: 1995, genre: 'pop', vocal: 'male' },
-  { title: 'ガッツだぜ!!', artist: 'ウルフルズ', duration: '4:22', year: 1995, genre: 'rock', vocal: 'male' },
-  { title: 'Lemon', artist: '米津玄師', duration: '4:59', year: 2018, genre: 'pop', vocal: 'male' },
-  { title: 'Flamingo', artist: '米津玄師', duration: '4:28', year: 2018, genre: 'pop', vocal: 'male' },
-  { title: '馬と鹿', artist: '米津玄師', duration: '5:13', year: 2019, genre: 'rock', vocal: 'male' },
-  { title: 'Pretender', artist: 'Official髭男dism', duration: '4:47', year: 2019, genre: 'pop', vocal: 'male' },
-  { title: 'I LOVE...', artist: 'Official髭男dism', duration: '5:03', year: 2020, genre: 'pop', vocal: 'male' },
-  { title: 'Subtitle', artist: 'Official髭男dism', duration: '4:51', year: 2022, genre: 'ballad', vocal: 'male' },
-  { title: 'やさしいキスをして', artist: 'DREAMS COME TRUE', duration: '5:33', year: 2004, genre: 'pop', vocal: 'female' },
-  { title: 'LOVE LOVE LOVE', artist: 'DREAMS COME TRUE', duration: '5:41', year: 1995, genre: 'ballad', vocal: 'female' },
-  { title: 'TRUE', artist: 'LUNA SEA', duration: '4:38', year: 1996, genre: 'rock', vocal: 'male' },
-  { title: 'STORM', artist: 'LUNA SEA', duration: '5:12', year: 1994, genre: 'rock', vocal: 'male' },
-  { title: 'WISH', artist: 'LUNA SEA', duration: '5:44', year: 1997, genre: 'rock', vocal: 'male' },
-  { title: 'Get Wild', artist: 'TM NETWORK', duration: '5:48', year: 1987, genre: 'dance', vocal: 'male' },
-  { title: 'Chase the Chance', artist: '安室奈美恵', duration: '4:39', year: 1995, genre: 'dance', vocal: 'female' },
-  { title: 'Sweet 19 Blues', artist: '安室奈美恵', duration: '5:06', year: 1996, genre: 'pop', vocal: 'female' },
-];
-
-function toSec(d) { const [m,s]=d.split(':').map(Number); return m*60+s; }
-
+// ===== 検索 =====
 function doSearch() {
   document.getElementById('result-area').classList.remove('show');
   document.getElementById('loading').classList.add('show');
 
   const years = getYears();
   const [mn, mx] = dur.split('-').map(Number);
+
   const genreBtn = document.querySelector('#genre-group .toggle-btn.active');
-  const vocalBtn = document.querySelector('#vocal-group .toggle-btn.active');
-
-  // 検索クエリを組み立てる
   const genreJa = genreBtn ? genreBtn.textContent.trim().replace(/[🎸🎵🎶💃🎤]/u, '').trim() : '';
-  const vocalJa = vocalBtn ? vocalBtn.textContent.trim() : '';
 
+  // クエリを組み立て
   let queryParts = [];
   if (selectedArtists.length > 0) {
     queryParts.push(selectedArtists.join(' OR '));
@@ -411,20 +357,16 @@ function doSearch() {
     queryParts.push('J-POP 日本語');
   }
   if (genreJa) queryParts.push(genreJa);
-  if (years.length > 0) {
-    const minY = Math.min(...years);
-    const maxY = Math.max(...years);
-    queryParts.push(minY === maxY ? `${minY}年` : `${minY}〜${maxY}年`);
-  }
-
+  // ※ 年はクエリに含めず、サーバー側でフィルタする（修正点）
   const query = queryParts.join(' ');
 
-  // サーバーAPIに問い合わせ
-  fetch(`/api/search?query=${encodeURIComponent(query)}&minDuration=${mn}&maxDuration=${mx}`)
+  // years を別パラメータとしてサーバーに渡す（修正点）
+  const yearsParam = years.join(',');
+
+  fetch(`/api/search?query=${encodeURIComponent(query)}&minDuration=${mn}&maxDuration=${mx}&years=${yearsParam}`)
     .then(res => res.json())
     .then(data => {
       document.getElementById('loading').classList.remove('show');
-
       const el = document.getElementById('track-list');
       el.innerHTML = '';
 
@@ -435,18 +377,19 @@ function doSearch() {
           <div style="font-size:13px;">条件を少し広げてみてください</div>
         </div>`;
         document.getElementById('total-time').textContent = '---';
+        document.getElementById('result-badge').textContent = '0 tracks';
         document.getElementById('result-area').classList.add('show');
         document.getElementById('result-area').scrollIntoView({behavior:'smooth'});
         return;
       }
 
       // ランダムに最大10曲選ぶ
-      window.picked = data.sort
-(() => Math.random() - 0.5).slice(0, 10);
+      window.picked = data.sort(() => Math.random() - 0.5).slice(0, 10);
+      document.getElementById('result-badge').textContent = `${picked.length} tracks`;
 
       if (picked.length < 10) {
         el.innerHTML = `<div style="padding:10px 14px;margin-bottom:12px;background:#e74c3c18;border:1px solid var(--red);border-radius:10px;font-size:13px;color:#ffaaaa;">
-          ⚠️ 条件に合う曲が <strong>${picked.length}曲</strong> 見つかりました。条件を広げると10曲揃います。
+          ⚠️ 条件に合う曲が <strong>${picked.length}曲</strong> 見つかりました。年代の選択を広げると10曲揃いやすくなります。
         </div>`;
       }
 
@@ -474,58 +417,79 @@ function doSearch() {
     })
     .catch(err => {
       document.getElementById('loading').classList.remove('show');
-      alert('エラーが発生しました。サーバーが起動しているか確認してください。\n' + err.message);
+      alert('エラーが発生しました。\n' + err.message);
     });
 }
 
+// ===== クリア =====
 function clearAll() {
-  // 年代チェックを全解除
   document.querySelectorAll('.year-check').forEach(cb => cb.checked = false);
   updateYearInfo();
-
-  // アーティストをリセット
   selectedArtists = [];
   renderTags();
   document.getElementById('artist-input').value = '';
   document.getElementById('suggest-box').classList.remove('show');
-
-  // 曲調・ボーカルをリセット
   document.querySelectorAll('#genre-group .toggle-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('#vocal-group .toggle-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector('#vocal-group .toggle-btn:last-child').classList.add('active'); // 「どちらでも」をデフォルトに
-
-  // 曲の長さをリセット
+  document.querySelector('#vocal-group .toggle-btn:last-child').classList.add('active');
   dur = '4-7';
   document.querySelectorAll('#dur-group .toggle-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector('#dur-group .toggle-btn:nth-child(2)').classList.add('active'); // 「4〜7分」をデフォルトに
-
-  // 結果を非表示
+  document.querySelector('#dur-group .toggle-btn:nth-child(2)').classList.add('active');
   document.getElementById('result-area').classList.remove('show');
 }
 
-buildYearUI();
-</script>
-<div id="auth-area" style="position:fixed;top:10px;right:10px;z-index:9999;"></div>
-<script>
+// ===== 認証・プレイリスト作成 =====
 async function checkAuth() {
   const res = await fetch('/auth/status');
   const data = await res.json();
   const el = document.getElementById('auth-area');
   if (data.loggedIn) {
-    el.innerHTML = '<span style="color:white;margin-right:8px;">' + data.name + '</span><button onclick="location.href=\'/auth/logout\'" style="padding:6px 12px;background:#666;color:white;border:none;border-radius:6px;cursor:pointer;">ログアウト</button><button onclick="createPlaylist()" style="margin-left:8px;padding:6px 12px;background:#ff0000;color:white;border:none;border-radius:6px;cursor:pointer;">▶ YTプレイリスト作成</button>';
+    el.innerHTML = `
+      <span style="color:white;margin-right:8px;">${data.name}</span>
+      <button onclick="location.href='/auth/logout'"
+        style="padding:6px 12px;background:#666;color:white;border:none;border-radius:6px;cursor:pointer;">
+        ログアウト
+      </button>`;
   } else {
-    el.innerHTML = '<button onclick="location.href=\'/auth/google\'" style="padding:6px 12px;background:#4285f4;color:white;border:none;border-radius:6px;cursor:pointer;">Googleでログイン</button>';
+    el.innerHTML = `
+      <button onclick="location.href='/auth/google'"
+        style="padding:6px 12px;background:#4285f4;color:white;border:none;border-radius:6px;cursor:pointer;">
+        Googleでログイン
+      </button>`;
   }
 }
+
 async function createPlaylist() {
-  if (typeof window.picked === "undefined" || picked.length === 0) { alert('先に曲を選んでください'); return; }
+  if (typeof window.picked === 'undefined' || picked.length === 0) {
+    alert('先に曲を選んでください');
+    return;
+  }
+  const authRes = await fetch('/auth/status');
+  const authData = await authRes.json();
+  if (!authData.loggedIn) {
+    if (confirm('YouTubeプレイリストを作成するにはGoogleログインが必要です。ログインしますか？')) {
+      location.href = '/auth/google';
+    }
+    return;
+  }
   const videoIds = picked.map(s => s.id);
-  const res = await fetch('/api/create-playlist', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ title: 'ランニングプレイリスト', videoIds }) });
+  const res = await fetch('/api/create-playlist', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ title: 'ランニングプレイリスト', videoIds })
+  });
   const data = await res.json();
-  if (data.url) { if (confirm('プレイリストを作成しました！開きますか？')) { window.open(data.url, '_blank'); } } else { alert('エラー: ' + data.error); }
+  if (data.url) {
+    if (confirm('プレイリストを作成しました！YouTubeで開きますか？')) {
+      window.open(data.url, '_blank');
+    }
+  } else {
+    alert('エラー: ' + data.error);
+  }
 }
+
+buildYearUI();
 checkAuth();
 </script>
 </body>
-
 </html>
